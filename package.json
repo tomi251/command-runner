@@ -1,0 +1,95 @@
+{
+  "name": "command-runner",
+  "displayName": "Command Runner",
+  "description": "ボタンでターミナルコマンドを実行するVS Code拡張機能",
+  "version": "0.1.0",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["Other"],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "commandRunner",
+          "title": "Command Runner",
+          "icon": "images/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "commandRunner": [
+        {
+          "id": "commandRunner.panel",
+          "name": "Commands"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "commandRunner.run",
+        "title": "Run Command",
+        "icon": "$(play)"
+      },
+      {
+        "command": "commandRunner.refresh",
+        "title": "Refresh",
+        "icon": "$(refresh)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "commandRunner.refresh",
+          "when": "view == commandRunner.panel",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "commandRunner.run",
+          "when": "view == commandRunner.panel",
+          "group": "inline"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Command Runner",
+      "properties": {
+        "commandRunner.commands": {
+          "type": "array",
+          "default": [],
+          "description": "実行するコマンドのリスト",
+          "items": {
+            "type": "object",
+            "required": ["label", "command"],
+            "properties": {
+              "label": {
+                "type": "string",
+                "description": "ボタンに表示するラベル"
+              },
+              "command": {
+                "type": "string",
+                "description": "実行するシェルコマンド"
+              },
+              "cwd": {
+                "type": "string",
+                "description": "作業ディレクトリ（省略時はワークスペースフォルダ）"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.3.0"
+  }
+}
